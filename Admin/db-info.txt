@@ -1,0 +1,38 @@
+
+user: demo_user
+db: demo_db
+pass: Fde4kTd1F03a
+
+probash3_user
+K#8xn=_HIiSR
+
+
+UB(JHZN1U&(r
+
+Admin: dev.probashipower.com/Admin
+
+user-reg: dev.probashipower.com/user-register
+user-login: dev.probashipower.com/agent-login
+user-panel: dev.probashipower.com/Agent
+
+
+
+=====================================================================================
+
+this is connection used for probash3 
+
+ <?php  
+ $hostname = "localhost";  
+ $dbusername = "probash3_user";  
+ $password = "K#8xn=_HIiSR";  
+ $database = "probash3_db";  
+ 
+ // Create connection
+$con = new mysqli($hostname, $dbusername, $password, $database);
+
+// Check connection
+if ($con->connect_error) {
+    die("Connection failed: " . $con->connect_error);
+}
+ 
+ ?> 

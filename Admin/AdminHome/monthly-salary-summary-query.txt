@@ -1,0 +1,91 @@
+-- Useful report queries:
+-- Monthly salary summary
+SELECT s.stuff_name, p.year, p.month, 
+       SUM(CASE WHEN p.payment_type = 'advance' THEN p.total_pay_sal ELSE 0 END) as total_advances,
+       SUM(CASE WHEN p.payment_type = 'regular' THEN p.total_pay_sal ELSE 0 END) as regular_payment,
+       (s.stuff_salary - SUM(p.total_pay_sal)) as balance
+FROM pay_salary p
+JOIN staff_list s ON p.stuff_id = s.stuff_id
+GROUP BY s.stuff_id, p.year, p.month;
+
+=============================================
+========================== sms API one to many ================
+function sms_send() {
+    $url = "http://bulksmsbd.net/api/smsapi";
+    $api_key = "1DQljmPMigakSPYouT3P";
+    $senderid = "NHMCH Info";
+    $number = "88016xxxxxxxx";
+    $message = "Fees paid";
+ 
+    $data = [
+        "api_key" => $api_key,
+        "senderid" => $senderid,
+        "number" => $number,
+        "message" => $message
+    ];
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $url);
+    curl_setopt($ch, CURLOPT_POST, 1);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    $response = curl_exec($ch);
+    curl_close($ch);
+    return $response;
+}
+
+API URL (GET & POST) : http://bulksmsbd.net/api/smsapi?api_key=1DQljmPMigakSPYouT3P&type=text&number=Receiver&senderid=NHMCH Info&message=TestSMS
+
+===============================================
+============ Many to Many ===============
+
+function sms_send() {
+    $url = "http://bulksmsbd.net/api/smsapimany";
+    $api_key = "your api key";
+    $senderid = "your sender id";
+    $messages = json_encode( [
+        [
+            "to" => "88016xxxxxxxx",
+            "message" => "test content"
+        ],
+        [
+            "to" => "88019xxxxxxxx",
+            "message" => "test 2nd content"
+        ]
+    ]);
+    $data = [
+        "api_key" => $api_key,
+        "senderid" => $senderid,
+        "messages" => $messages
+    ];
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $url);
+    curl_setopt($ch, CURLOPT_POST, 1);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    $response = curl_exec($ch);
+    curl_close($ch);
+    return $response;
+}
+
+=======================================================
+
+
+API URL (GET & POST) : http://bulksmsbd.net/api/smsapi?api_key=1DQljmPMigakSPYouT3P&type=text&number=Receiver&senderid=NHMCH Info&message=TestSMS
+Parameter Name
+	
+Meaning/Value
+	
+Required
+	
+Description
+api_key 	API Key 	Yes 	API Key : 1DQljmPMigakSPYouT3P
+senderid 	Approved Sender ID 	Yes 	Sender ID : NHMCH Info
+number 	mobile number 	Yes 	Exp: 88017XXXXXXXX,88018XXXXXXXX,88019XXXXXXXX...
+message 	SMS body 	Yes 	Please use url encoding to send some special characters like &, $, @ etc
+messages 	SMS body(for Many SMS API) 	Yes 	Mixed Phone Number and Message accroding to the Correct Format
+
+---------------------
+Credit Balance API PHP Source Code
+API URL (GET & POST) : http://bulksmsbd.net/api/getBalanceApi?api_key=1DQljmPMigakSPYouT3P
